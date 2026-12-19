@@ -10,4 +10,3 @@ options=(!strip !debug)
 package() {
   tar -xf "$startdir/tree.tar" -C "$pkgdir"
 }
-

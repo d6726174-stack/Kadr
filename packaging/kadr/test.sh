@@ -23,4 +23,3 @@ trap 'kill "$pid" 2>/dev/null || true' EXIT
 timeout 90 xdotool search --sync --onlyvisible --pid "$pid" getwindowname
 sleep 5
 kill -0 "$pid"
-

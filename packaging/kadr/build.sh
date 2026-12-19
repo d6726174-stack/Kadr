@@ -18,4 +18,3 @@ install -Dm644 -t stage/usr/share/licenses/kadr LICENSE-MIT LICENSE-APACHE NOTIC
 tar -C stage -cf dist/tree.tar usr
 install -Dm644 packaging/kadr/control stage/DEBIAN/control
 dpkg-deb -Zzstd --build --root-owner-group stage dist/kadr_0.24.6-1_amd64.deb
-
