@@ -1,0 +1,30 @@
+name: Kadr Linux
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile on Debian 12
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          toolchain=$(rustc +stable --print sysroot)
+          docker run --rm -v "$toolchain:/opt/rust:ro" -v "$PWD:/src" -w /src debian:bookworm bash packaging/kadr/build.sh
+      - name: Test Debian package
+        run: docker run --rm -v "$PWD/dist:/dist:ro" -v "$PWD/packaging/kadr:/scripts:ro" debian:bookworm bash /scripts/test.sh deb
+      - name: Package and test on Arch
+        run: docker run --rm -v "$PWD/dist:/dist" -v "$PWD/packaging/kadr:/scripts:ro" archlinux:base-devel bash /scripts/test.sh arch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kadr-Linux
+          path: |
+            dist/*.deb
+            dist/*.pkg.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+

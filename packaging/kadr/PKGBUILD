@@ -1,0 +1,13 @@
+pkgname=kadr
+pkgver=0.24.6
+pkgrel=1
+pkgdesc="Kadr image editor"
+arch=('x86_64')
+url="https://github.com/d6726174-stack/Kadr"
+license=('MIT OR Apache-2.0')
+depends=(glibc gcc-libs libxkbcommon libxkbcommon-x11 wayland libx11 libxcb libxcursor libxi libxrandr vulkan-icd-loader libglvnd gtk3)
+options=(!strip !debug)
+package() {
+  tar -xf "$startdir/tree.tar" -C "$pkgdir"
+}
+

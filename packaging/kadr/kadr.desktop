@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kadr
+Name[ru]=Кадр
+Exec=kadr %F
+Icon=kadr
+Terminal=false
+Categories=Graphics;RasterGraphics;
+

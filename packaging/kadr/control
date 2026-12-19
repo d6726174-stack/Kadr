@@ -1,0 +1,11 @@
+Package: kadr
+Version: 0.24.6-1
+Architecture: amd64
+Section: graphics
+Priority: optional
+Maintainer: d6726174-stack <d6726174-stack@users.noreply.github.com>
+Homepage: https://github.com/d6726174-stack/Kadr
+Depends: libc6 (>= 2.36), libgcc-s1, libstdc++6, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libvulkan1, libegl1, libgtk-3-0
+Recommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal
+Description: Kadr image editor with layers, brushes and PSD support
+
